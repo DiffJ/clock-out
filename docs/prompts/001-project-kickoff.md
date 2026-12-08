@@ -25,6 +25,7 @@
 
 ## 작업 규칙
 - Claude가 `C:\Users\LJW\Documents\GitHub\clock-out` 폴더에 코드(`Assets/Scripts/`)와 문서(`docs/`)를 바로 저장한다.
+- 문서 폴더 구성: `docs/design/`(기획서) · `docs/devlog/`(작업 일지) · `docs/prompts/`(정리된 프롬프트)
 - 올리기는 직접 한다: GitHub Desktop에서 바뀐 내용 확인 → Summary 작성 → **Commit to main** → **Push origin**
 - 하루 작업이 끝나면 devlog를 남기고, 그 내용을 네이버 블로그 초안으로 활용한다.
 
