@@ -24,6 +24,7 @@
 5. 출시 후 데이터 (다운로드, 리텐션)
 
 ## 작업 규칙
+- **Claude는 항상 한국어로 답한다.** 영어는 코드, 파일명, 영어로 된 버튼 이름에만 쓴다.
 - Claude가 `C:\Users\LJW\Documents\GitHub\clock-out` 폴더에 코드(`Assets/Scripts/`)와 문서(`docs/`)를 바로 저장한다.
 - 문서 폴더 구성: `docs/design/`(기획서) · `docs/devlog/`(작업 일지) · `docs/prompts/`(정리된 프롬프트)
 - 올리기는 직접 한다: GitHub Desktop에서 바뀐 내용 확인 → Summary 작성 → **Commit to main** → **Push origin**
