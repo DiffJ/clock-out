@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>clock-out 기획서</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --main:#4a9a80; --mainD:#2f6e5a; --mainL:#eef5f2; --orange:#d9822b; --red:#c0473f; --gray:#8a8f98; --line:#d9dfdc; --ink:#2b2f33; }
+body { font-family:"Noto Sans CJK KR","Noto Sans KR",sans-serif; color:var(--ink); font-size:9.6pt; line-height:1.75; }
+.titlebar { background:var(--main); color:#fff; border-radius:1.5mm; padding:6mm 7mm; font-size:17pt; font-weight:700; letter-spacing:-.01em; }
+.titlebar small { display:block; font-size:9.5pt; font-weight:400; opacity:.9; margin-top:1mm; letter-spacing:0; }
+.author { color:#666; font-size:9pt; margin:2mm 0 4mm; }
+.legend { font-size:9pt; color:#444; margin-bottom:6mm; }
+.tag { display:inline-block; color:#fff; font-weight:700; font-size:8.5pt; border-radius:1mm; padding:0 2mm; margin-right:1.5mm; line-height:1.8; vertical-align:1px; }
+.t-done { background:var(--main); } .t-check { background:var(--orange); } .t-none { background:var(--gray); }
+.legend .tag { margin-left:3mm; } .legend .tag:first-of-type { margin-left:0; }
+h2 { font-size:13pt; font-weight:700; color:var(--mainD); border-bottom:1px solid var(--line); padding-bottom:1.5mm; margin:7mm 0 3mm; }
+h2 .tag { font-size:9pt; vertical-align:2px; }
+.callout { background:var(--mainL); border-left:1.2mm solid var(--main); padding:2.5mm 5mm; margin:2mm 0 4mm; font-size:10pt; }
+.callout b { color:var(--mainD); }
+h3 { font-size:10.5pt; font-weight:700; margin:4.5mm 0 1.5mm; }
+.label { display:inline-block; background:#e9ecea; color:#555; font-size:8.3pt; font-weight:700; border-radius:1mm; padding:0 2mm; margin:1.5mm 2mm 1mm 0; line-height:1.9; }
+ul { list-style:none; }
+ul li { padding-left:3.5mm; text-indent:-3.5mm; }
+ul li::before { content:"- "; }
+b.hl { color:var(--mainD); }
+table { border-collapse:collapse; margin:2mm 0 1mm; font-size:9.2pt; }
+th { background:var(--mainL); font-weight:700; border:1px solid var(--line); padding:1.2mm 4mm; text-align:center; }
+td { border:1px solid var(--line); padding:1.2mm 4mm; }
+td.c { text-align:center; } td.muted { color:var(--gray); }
+.note { color:#777; font-size:8.6pt; margin-top:1mm; }
+.toc { display:grid; grid-template-columns:1fr 1fr; gap:0 10mm; font-size:9.4pt; margin-bottom:2mm; }
+.toc div { border-bottom:1px dotted var(--line); padding:1mm 0; display:flex; justify-content:space-between; }
+.flow { display:flex; align-items:center; gap:2mm; margin:3mm 0 2mm; }
+.fbox { border:1px solid var(--line); border-radius:1.5mm; padding:2mm 3mm; text-align:center; font-size:9pt; line-height:1.5; background:#fff; }
+.fbox b { display:block; font-size:9.6pt; }
+.fbox.run { border:1.3px solid var(--main); background:var(--mainL); flex:1.8; }
+.fbox.boss { background:var(--mainD); color:#fff; border-color:var(--mainD); flex:1; }
+.fbox.end { flex:.6; }
+.farrow { color:var(--main); font-weight:700; }
+.loop { margin:0 0 2mm 22mm; font-size:8.6pt; color:var(--mainD); }
+.pending { margin-top:3mm; }
+table, .flow, .callout { page-break-inside:avoid; }
+h2, h3, .label { page-break-after:avoid; }
+.block { page-break-inside:avoid; }
+.muted-list { color:var(--gray); }
+.pending td { padding:1.2mm 4mm; }
+</style>
+</head>
+<body>
+
+<div class="titlebar">clock-out 기획서<small>오늘도 도망치고 싶은 당신에게, 회사에서 집까지 전력 질주하는 스테이지 러너</small></div>
+<div class="author">작성 이제원 · v0.1 · 최종 수정 2026-12-09</div>
+<div class="legend">※ <span class="tag t-done">확정</span>기획자가 결정한 항목 <span class="tag t-check">검토</span>방향만 정하고 세부를 검토 중인 항목 <span class="tag t-none">미정</span>아직 정하지 않은 항목</div>
+
+<div class="toc">
+  <div><span>1. 컨셉</span><span>확정</span></div>
+  <div><span>5. UI/UX</span><span>미정</span></div>
+  <div><span>2. 핵심 플레이</span><span>확정</span></div>
+  <div><span>6. 아트 &amp; 사운드</span><span>미정</span></div>
+  <div><span>3. 시스템</span><span>미정</span></div>
+  <div><span>7. 수익화 &amp; 지표</span><span>미정</span></div>
+  <div><span>4. 레벨 디자인 &amp; 밸런스</span><span>미정</span></div>
+  <div></div>
+</div>
+
+<h2><span class="tag t-done">확정</span>1. 컨셉</h2>
+<div class="callout">야근으로부터 <b>도망치고 싶은 감정을 달리기로 승화</b>시켜, 현대인에게 <b>도피처</b>를 제공한다.</div>
+
+<h3>1-1) 기획 의도</h3>
+<ul>
+  <li>모두가 가진 <b class="hl">야근으로부터 도망치고 싶은 감정</b>을 달리기로 승화시킨다.</li>
+  <li>유저, 즉 현대인에게 잠깐의 <b class="hl">도피처</b>를 제공한다.</li>
+  <li><b class="hl">스테이지 형태</b>로 한 판에 <b class="hl">10분 정도</b>. 화장실에서 부담 없이 플레이할 수 있는 길이.</li>
+</ul>
+
+<div class="block"><h3>1-2) 판단 원칙</h3>
+<table>
+  <tr><th>번호</th><th>원칙</th></tr>
+  <tr><td class="c">1</td><td>싸우기보다 도망치기</td></tr>
+  <tr><td class="c">2</td><td>쫓기는 긴장감</td></tr>
+  <tr><td class="c">3</td><td>도착의 감정은 안도감</td></tr>
+  <tr><td class="c">4</td><td>직장인 공감</td></tr>
+</table></div>
+<div class="note">※ 이후 모든 기획은 이 원칙에 맞는지로 판단한다.</div>
+
+<div class="block"><h3>1-3) 기본 정보</h3>
+<table>
+  <tr><th>항목</th><th>내용</th></tr>
+  <tr><td class="c">주인공</td><td>퇴근하는 직장인</td></tr>
+  <tr><td class="c">목표</td><td>야근의 장애물을 피해서 회사 → 집까지 도착</td></tr>
+  <tr><td class="c">형태</td><td>3D 스테이지 러너</td></tr>
+  <tr><td class="c">플레이 타임</td><td>1스테이지당 약 10분</td></tr>
+  <tr><td class="c">플랫폼</td><td>모바일</td></tr>
+  <tr><td class="c">엔진</td><td>Unity 6.6 (Universal 3D)</td></tr>
+</table></div>
+
+<div class="block"><h3>1-4) 레퍼런스</h3>
+<table>
+  <tr><th>게임</th><th>참고할 점</th></tr>
+  <tr><td class="c">템플런</td><td>달리기</td></tr>
+  <tr><td class="c">탕탕에이스</td><td>경험치를 모으면 스킬 3개 중 1개 선택, 보스와 겨루기</td></tr>
+  <tr><td class="c">고군분투</td><td class="muted">상세 미정</td></tr>
+</table></div>
+
+<h2><span class="tag t-done">확정</span>2. 핵심 플레이</h2>
+<div class="callout">달리면서 모은 경험치로 <b>스킬 3개 중 1개</b>를 고르고, <b>보스 스테이지</b>에서 보스와 겨룬다.</div>
+
+<h3>2-1) 한 판의 구성</h3>
+<div class="flow">
+  <div class="fbox end"><b>회사</b>출발</div><span class="farrow">›</span>
+  <div class="fbox run"><b>달리기 구간</b>템플런처럼 달리며 경험치 획득</div><span class="farrow">›</span>
+  <div class="fbox boss"><b>중간 보스</b>파트장 · 팀장</div><span class="farrow">›</span>
+  <div class="fbox boss"><b>최종 보스</b>실장</div><span class="farrow">›</span>
+  <div class="fbox end"><b>집</b>도착</div>
+</div>
+<div class="loop">↳ 경험치가 차면 스킬 3개 중 1개 선택</div>
+
+<span class="label">달리기 구간</span>
+<ul>
+  <li>템플런처럼 달리면서 <b class="hl">경험치</b>를 모은다.</li>
+  <li>경험치가 차면 <b class="hl">스킬 3개 중 1개</b>를 선택한다.</li>
+</ul>
+<span class="label">보스 스테이지</span>
+<ul>
+  <li><b class="hl">중간 보스</b>와 <b class="hl">최종 보스</b> 스테이지에서는 탕탕에이스처럼 보스와 겨룬다.</li>
+</ul>
+
+<div class="block">
+<h3>2-2) 스테이지 구성</h3>
+<ul>
+  <li>플레이 타임은 <b class="hl">1스테이지당 약 10분</b>. (구간 길이는 대략적인 기준)</li>
+  <li>템플런 같은 달리기 맵 중간중간에 탕탕에이스 같은 <b class="hl">보스 스테이지</b>가 들어간다.</li>
+  <li>보스는 <b class="hl">파트장 → 팀장 → 실장</b> 순서로 3번 등장한다.</li>
+</ul>
+<table>
+  <tr><th>구간</th><th>시점</th></tr>
+  <tr><td class="c">달리기 1</td><td>시작 ~ 3분</td></tr>
+  <tr><td class="c"><b class="hl">파트장 보스</b></td><td>3분에 등장</td></tr>
+  <tr><td class="c">달리기 2</td><td>~ 7분</td></tr>
+  <tr><td class="c"><b class="hl">팀장 보스</b></td><td>7분에 등장</td></tr>
+  <tr><td class="c">달리기 3</td><td>~ 10분</td></tr>
+  <tr><td class="c"><b class="hl">실장 보스</b></td><td>10분에 등장 → <b class="hl">처치 완료 시 스테이지 클리어</b></td></tr>
+</table>
+<div class="note">※ 보스와 겨루는 동안에는 별도의 보스 맵으로 이동하며, 스테이지 시간은 멈춘다. (10분은 달리기 시간 기준)</div>
+</div>
+
+<h2><span class="tag t-none">미정</span>3 ~ 7. 이후 작성 예정</h2>
+<ul class="muted-list"><li>3. 시스템 · 4. 레벨 디자인 &amp; 밸런스 · 5. UI/UX · 6. 아트 &amp; 사운드 · 7. 수익화 &amp; 지표</li></ul>
+
+</body>
+</html>

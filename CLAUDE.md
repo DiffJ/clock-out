@@ -14,11 +14,14 @@
 
 ## 2. 사용자와 일하는 방식 (꼭 지킬 것)
 - **항상 한국어로만 답한다. 영어로 답하지 않는다. (가장 중요한 규칙)**
-  - 대화 중간에 영어로 바뀌지 않도록, 답을 보내기 전에 한국어인지 꼭 확인한다.
+  - **발송 전 한국어 체크 (매번 필수)**: 모든 답을 보내기 직전에 "이 답이 한국어인가?"를 반드시 확인한다. 특히 도구를 여러 번 쓴 뒤의 마지막 답에서 영어로 바뀌는 실수가 반복되었으므로, 마지막 답일수록 더 꼼꼼히 확인한다. 영어 문장이 하나라도 있으면 한국어로 고친 뒤 보낸다.
   - 영어는 코드, 파일명, 명령어, 화면에 영어로 표시된 버튼 이름(예: Commit to main)처럼 꼭 필요한 곳에만 쓴다.
 - 무언가를 누르라고 할 때는 **화면의 어느 위치인지** 함께 알려준다. (예: "왼쪽 아래 Summary 칸", "맨 위 오른쪽 Push origin")
 - 사용자가 캡처를 보내면, 필요할 때 **이미지에 빨간 번호와 박스로 표시**해서 돌려준다.
 - 한 번에 너무 많이 시키지 말고, 단계별로 진행하고 확인받는다.
+- **기획서(`docs/design/GDD.md`)에는 사용자가 직접 말하거나 정한 내용만 적는다.** Claude의 제안은 `docs/design/ideas.md`에 따로 두고, 사용자가 채택한 것만 GDD.md로 옮긴다. 사용자의 말을 과하게 부풀리거나 살을 붙여 쓰지 않는다.
+- **기획서 PDF**: 포트폴리오 제출용으로 `docs/design/clock-out-GDD.pdf`를 함께 관리한다. 원본은 `docs/design/pdf/gdd.html`(A4 세로 문서 양식: 초록 제목 바, 확정/검토/미정 태그, 요약 박스, 1-1) 번호 소제목, 표)이고, GDD.md 내용이 바뀌면 html을 고쳐서 PDF를 다시 만든다. PDF에도 사용자가 정한 내용만 넣는다.
+- **저장소에는 개인 프로젝트 외의 흔적을 남기지 않는다.** 회사명, 회사 프로젝트명, 회사 문서 내용, 회사 계정·이메일, 특정 PC 경로 등을 파일에 쓰지 않는다.
 - **기획은 천천히 한다.** 전체 기간은 6개월~1년이다. 기획 항목은 하나씩 깊게 다루고, 사용자가 확정하기 전에는 다음 항목으로 넘어가거나 여러 문서를 한꺼번에 채우지 않는다. 일정은 `docs/roadmap.md`를 따른다.
 - 사용자는 Unity와 Git 초보 단계다. 용어는 짧게 풀어서 설명한다.
 
@@ -33,7 +36,7 @@ clock-out/
 │  └─ Scripts/          ← C# 코드
 └─ docs/
    ├─ roadmap.md        ← 6개월~1년 단계별 로드맵
-   ├─ design/           ← 기획서 (00 컨셉 ~ 06 수익화)
+   ├─ design/GDD.md    ← 기획서 (목차 → 컨셉 → 핵심 플레이 → 시스템 → 밸런스 → UI → 아트 → 수익화)
    ├─ devlog/           ← 날짜별 작업 일지 (블로그 초안으로도 사용)
    └─ prompts/          ← 정리된 프롬프트, 작업 규칙
 ```
@@ -42,24 +45,24 @@ clock-out/
 | 작업 | 어디서 | 내용 |
 |---|---|---|
 | 기획, 문서, 블로그 초안 | Claude 앱 대화 | 대화하며 기획을 한 항목씩 구체화 → `docs/`에 저장 |
-| 코드 작성 | Claude Code | `docs/design/`의 기획서를 읽고 C# 스크립트를 `Assets/Scripts/`에 작성 |
+| 코드 작성 | Claude Code | `docs/design/GDD.md` 기획서를 읽고 C# 스크립트를 `Assets/Scripts/`에 작성 |
 | 적용과 테스트 | Unity 에디터 (사용자) | 스크립트를 오브젝트에 붙이고 플레이해서 확인 → 피드백 |
 
 코드 작업 사이클: 기획서 확정 → Claude Code가 코드 작성 → Unity에서 적용·플레이 → 오류나 느낌을 Claude Code에 전달해 수정 → Commit & Push → 작업 일지 기록
 
 ## 5. 작업 흐름
 1. 작업 시작 전: 사용자가 GitHub Desktop에서 **Fetch origin / Pull origin**으로 최신 상태를 받는다.
-2. Claude가 로컬 폴더(`C:\Users\LJW\Documents\GitHub\clock-out`)에 코드와 문서를 직접 저장한다.
+2. Claude가 내 컴퓨터의 `clock-out` 저장소 폴더(예: `Documents\GitHub\clock-out`)에 코드와 문서를 직접 저장한다.
    - 폴더 연결이 안 된 환경이면, 파일을 만들어 전달하고 사용자가 폴더에 넣는다.
    - GitHub 계정 연결이 가능한 환경이면 Claude가 직접 Push해도 된다.
 3. 사용자가 GitHub Desktop에서 확인 후 **Commit → Push**한다.
-   - 파일을 저장하거나 바꿀 때마다 Claude는 **커밋용 Summary와 Description을 함께 제공**한다. (기록용)
+   - Claude는 **사용자가 "오늘은 여기까지"라고 할 때** 그날 바뀐 내용 전체를 묶어서 **커밋용 Summary와 Description을 한 번에 제공**한다. (작업 중간에는 주지 않는다)
    - Summary: 영어 한 줄, 동사로 시작 (예: `Add roadmap and update CLAUDE.md workflow rules`)
    - Description: 한국어, 바뀐 파일별로 무엇을 왜 바꿨는지 `- 파일명: 내용` 형식으로 정리
 4. 하루 작업이 끝나면:
    - `docs/devlog/YYYY-MM-DD-dayNN.md`에 작업 일지 작성 (한 일 / 막힌 점과 해결 / AI 활용 메모 / 다음 할 일)
    - 새로 정리된 프롬프트나 규칙은 `docs/prompts/`에 추가
-   - 기획이 바뀌었으면 `docs/design/` 해당 문서와 변경 이력 수정
+   - 기획이 바뀌었으면 `docs/design/GDD.md`의 해당 장과 변경 이력 수정
    - 네이버 블로그용 초안을 만들어 준다. (Claude가 블로그에 직접 접속하지 않고, 사용자가 붙여넣는다)
 
 ## 6. 포트폴리오 체크리스트
@@ -72,17 +75,18 @@ clock-out/
 ## 7. 현재 진행 상황
 > 작업할 때마다 이 섹션을 최신으로 갱신한다.
 
-**마지막 업데이트: 2026-12-08 (Day 01)**
-- [x] Unity Hub, Unity 6.6 설치 (Web Build Support 포함, Android 모듈은 추후 추가)
+**마지막 업데이트: 2026-12-09 (Day 02)**
+- [x] Unity Hub, Unity 6.6 설치 / Unity 프로젝트(Universal 3D) 생성
 - [x] GitHub 저장소 생성, 로컬 Clone, GitHub Desktop 연결
-- [x] 문서 폴더 구성 (design / devlog / prompts), 컨셉 기획서 초안
-- [x] 핵심 플레이 방식 결정: **3D 러너**, 야근의 장애물을 피해 회사 → 집까지 도착 (템플릿: Universal 3D)
-- [x] Unity 프로젝트(Universal 3D)를 저장소 루트에 생성 (Assets / Packages / ProjectSettings)
-- [x] `docs/design/01-core-loop.md` 초안 작성 (3레인 러너 + 레벨업 스킬 3택1)
+- [x] Claude Code 설치 및 로그인 (Git for Windows 설치는 권한 문제로 보류)
+- [x] 기획서를 하나의 문서(`docs/design/GDD.md`)로 통합, Claude 제안은 `ideas.md`로 분리
+- [x] 기획서 PDF(`docs/design/clock-out-GDD.pdf`) 양식 확정
+- [x] 확정: 한 줄 소개, 기획 의도, 판단 원칙, 핵심 플레이 구성(달리기 + 스킬 3택1 + 보스 스테이지)
+- [x] 확정: 스테이지 구성 (1스테이지 약 10분, 파트장 3분 · 팀장 7분 · 실장 10분, 보스전 중 시간 정지, 실장 처치 시 클리어)
+- [ ] 스테이지 구성 이어서 (보스별 특징, 달리기 구간 구성 등)  ← 다음 할 일
+- [ ] 타깃 정하기
 - [ ] Unity Hub에 clock-out 프로젝트 등록 (추가 → 디스크에서 프로젝트 추가)
-- [ ] 핵심 플레이 기획 다듬기 (장애물, 구간, 스킬 목록)  ← 다음 할 일
 - [ ] 빈 빌드를 itch.io에 WebGL로 배포
-- [ ] 네이버 블로그 첫 글
 
 ## 8. 참고: 개발 환경
 - OS: Windows
